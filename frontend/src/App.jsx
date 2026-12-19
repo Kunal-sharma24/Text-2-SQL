@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import ResultChart from "./components/ResultChart";
 
+const API_base = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+
 const SAMPLE_QUESTIONS = [
   "Which customers qualify for VIP Gold status based on completed orders?",
   "What is the refund policy for opened Audio products?",
@@ -44,7 +46,7 @@ export default function App() {
     if (customQuestion) setQuestion(customQuestion);
 
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/copilot", {
+      const res = await fetch(`${API_base}/api/copilot`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: queryText }),
