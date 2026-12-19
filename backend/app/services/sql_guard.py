@@ -10,7 +10,7 @@ def validate_read_only_sql(sql: str) -> str:
         raise ValueError("Generated SQL is empty.")
 
     try:
-        statements = sqlglot.parse(cleaned, read="postgres")
+        statements = sqlglot.parse(cleaned)
     except Exception as exc:
         raise ValueError(f"SQL syntax parse error: {exc}") from exc
 

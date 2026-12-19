@@ -9,8 +9,8 @@ def get_schema_context() -> str:
     inspector = inspect(engine)
     lines = []
 
-    for table in inspector.get_table_names(schema="public"):
-        cols = [f"{col['name']} ({col['type']})" for col in inspector.get_columns(table, schema="public")]
+    for table in inspector.get_table_names():
+        cols = [f"{col['name']} ({col['type']})" for col in inspector.get_columns(table)]
         lines.append(f"Table: {table}")
         lines.append(f"  Columns: {', '.join(cols)}")
 

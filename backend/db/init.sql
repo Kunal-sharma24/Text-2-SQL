@@ -75,7 +75,7 @@ INSERT INTO order_items (order_id, product_id, quantity, price_at_purchase) VALU
 
 -- 3. Create Read-Only User for the AI Agent
 CREATE ROLE readonly_agent WITH LOGIN PASSWORD 'readonly_secret_123';
-GRANT CONNECT ON DATABASE ecommerce_analytics TO readonly_agent;
+GRANT CONNECT ON DATABASE neondb TO readonly_agent;
 GRANT USAGE ON SCHEMA public TO readonly_agent;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly_agent;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO readonly_agent;
