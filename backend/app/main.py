@@ -7,6 +7,7 @@ from app.services.router_agent import handle_copilot_query
 from app.core.config import settings
 
 origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
+print("CORS Origins:", origins)
 
 app = FastAPI(title="AI Revenue & Operations Copilot", version="1.0.0")
 
