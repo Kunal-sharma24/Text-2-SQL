@@ -6,12 +6,14 @@ from app.services.llm_agent import generate_and_run_sql
 from app.services.router_agent import handle_copilot_query
 
 
+
 app = FastAPI(title="AI Revenue & Operations Copilot", version="1.0.0")
 
 # Allow React dev server to call this API
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://text-2-sql-qa04.onrender.com"
+        "http://localhost:5173", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
