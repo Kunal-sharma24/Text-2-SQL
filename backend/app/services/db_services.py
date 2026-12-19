@@ -14,7 +14,7 @@ def get_schema_context() -> str:
         lines.append(f"Table: {table}")
         lines.append(f"  Columns: {', '.join(cols)}")
 
-        fks = inspector.get_foreign_keys(table, schema="public")
+        fks = inspector.get_foreign_keys(table)
         for fk in fks:
             lines.append(
                 f"  FK: {fk['constrained_columns']} -> {fk['referred_table']}.{fk['referred_columns']}"
